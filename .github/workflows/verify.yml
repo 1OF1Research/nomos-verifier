@@ -1,0 +1,19 @@
+# The call's bar, item 4: a workflow in this repository that fetches
+# the vector files at a pinned commit, checks their SHA-256 and
+# fails on any disagreement. The green run is the evidence.
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Fetch vector files at the pinned commit and check SHA-256
+        run: sh ci/fetch-vectors.sh
+      - name: Run the whole suite (fails on any disagreement)
+        run: sh ci/run-all.sh
