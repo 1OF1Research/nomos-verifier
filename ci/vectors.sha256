@@ -1,0 +1,13 @@
+# NOMOS vector files at the pinned specification commit
+# 9be5dd1aed86331f5435e15e171a2d6d0defdd42 (github.com/nomos-spec/spec).
+# Each digest was recorded when the file was fetched, in the slice
+# record named beside it, and re-verified 2026-12-22. The CI run
+# fails if any fetched file's SHA-256 differs from this manifest.
+45869d03723e43df26127faa56745d10b64bbec752d5fcc15793401f0c2e9674  vectors/suite-vectors-0.3.0.json
+d627be210764e9c0c44e9ced27b79109815cd18e817a720706a317f05223c1bf  vectors/chain-vectors.json
+86e89b073845790635dd117f9ef3248a7a5ee28c46d9e70ecb612800baba352f  vectors/chain-vectors-1.9.json
+3e6d873219604c80921d9abce9024c599fb3fbba49deb2b965c82ad79daaad1a  vectors/chain-vectors-1.11.json
+b621a2faea3e087e3fa453f9f9b2ca5e70223ffe911b4c8e7d34a566121e7d85  vectors/revocation-vectors-1.10.json
+da77aa13bdd54976cb40733e92b6f7d86fac849363c1558ab69ed2286c2c511d  vectors/revocation-mutants-1.10.json
+42af87db2c1af04aba69c45c9699422fa6461b86ff63cab525e9433361fb96cf  vectors/act-vectors.json
+a010ea8c3e029f8c0c4515851aad520af8624e6ebe1801461def9055e933e0c1  vectors/act-mutants.json
