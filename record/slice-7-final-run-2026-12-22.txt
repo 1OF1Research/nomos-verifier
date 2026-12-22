@@ -1,0 +1,749 @@
+== fetch (live, pinned commit) ==
+fetched suite-vectors/vectors-0.3.0.json -> vectors/suite-vectors-0.3.0.json
+fetched chain-of-trust-vectors/vectors.json -> vectors/chain-vectors.json
+fetched chain-of-trust-vectors/vectors-1.9.json -> vectors/chain-vectors-1.9.json
+fetched chain-of-trust-vectors/vectors-1.11.json -> vectors/chain-vectors-1.11.json
+fetched chain-of-trust-vectors/revocation-vectors-1.10.json -> vectors/revocation-vectors-1.10.json
+fetched chain-of-trust-vectors/revocation-mutants-1.10.json -> vectors/revocation-mutants-1.10.json
+fetched act-vectors/vectors.json -> vectors/act-vectors.json
+fetched act-vectors/mutants.json -> vectors/act-mutants.json
+vectors/suite-vectors-0.3.0.json: OK
+vectors/chain-vectors.json: OK
+vectors/chain-vectors-1.9.json: OK
+vectors/chain-vectors-1.11.json: OK
+vectors/revocation-vectors-1.10.json: OK
+vectors/revocation-mutants-1.10.json: OK
+vectors/act-vectors.json: OK
+vectors/act-mutants.json: OK
+all vector digests match the pinned manifest
+fetch exit: 0
+
+== run-all (workflow shape) ==
+== vector digests ==
+vectors/suite-vectors-0.3.0.json: OK
+vectors/chain-vectors.json: OK
+vectors/chain-vectors-1.9.json: OK
+vectors/chain-vectors-1.11.json: OK
+vectors/revocation-vectors-1.10.json: OK
+vectors/revocation-mutants-1.10.json: OK
+vectors/act-vectors.json: OK
+vectors/act-mutants.json: OK
+-- vector digests: OK
+
+== build ==
+    Finished `release` profile [optimized] target(s) in 3.55s
+-- build: OK
+
+== unit tests ==
+    Finished `release` profile [optimized] target(s) in 0.22s
+     Running unittests src/lib.rs (target/release/build/nomos-verifier/8acfe895ce1041b9/out/nomos_verifier-8acfe895ce1041b9)
+
+running 14 tests
+test chain::tests::parses_fixture_timestamps ... ok
+test chain::tests::fingerprint_matches_the_revoked_certificate_vector ... ok
+test chain::tests::scope_parsing_and_narrowing ... ok
+test jcs::tests::sorts_members_and_drops_whitespace ... ok
+test jcs::tests::numbers_follow_ecmascript_layout ... ok
+test jcs::tests::integral_double_has_no_fraction ... ok
+test jcs::tests::escapes_only_what_jcs_escapes ... ok
+test keys::tests::kid_matches_the_chain_vectors_root ... ok
+test keys::tests::parses_ed25519_spki ... ok
+test keys::tests::rejects_non_pem_and_truncation ... ok
+test suites::tests::canonical_base64_rejects_unpadded ... ok
+test suites::tests::half_of_p256_order_is_right ... ok
+test suites::tests::unknown_suites_are_refused_before_anything ... ok
+test revocation::tests::malformed_list_shapes ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/nomos-verifier/4c7bb5c55d1546e6/out/nomos_verifier-4c7bb5c55d1546e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nomos_verifier
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+-- unit tests: OK
+
+== suite ==
+sha256: 45869d03723e43df26127faa56745d10b64bbec752d5fcc15793401f0c2e9674
+spec: NOMOS-SPEC-010 0.3.0
+cases: 71
+suite Ed25519: 8
+suite ES256: 11
+suite RS256: 1
+suite none: 1
+suite WebAuthn-ES256: 10
+suite ES384: 10
+suite ES512: 9
+suite ML-DSA-65: 10
+suite ML-DSA-87: 10
+suite HashML-DSA-65: 1
+jcs payload idempotence: 71 payloads OK
+PASS ed25519_valid (Ed25519)
+PASS ed25519_other_payload (Ed25519)
+PASS ed25519_wrong_length (Ed25519)
+PASS ed25519_unpadded_base64 (Ed25519)
+PASS es256_valid (ES256)
+PASS es256_high_s (ES256)
+PASS es256_der_encoded (ES256)
+PASS es256_r_zero (ES256)
+PASS es256_other_payload (ES256)
+PASS es256_tampered (ES256)
+PASS key_compressed_point (ES256)
+PASS key_p384 (ES256)
+PASS key_p256_point_off_curve (ES256)
+PASS key_ed25519_small_order (Ed25519)
+PASS key_ed25519_noncanonical (Ed25519)
+PASS key_ed25519_not_on_curve (Ed25519)
+PASS suite_ed25519_on_p256_key (Ed25519)
+PASS suite_es256_on_ed25519_key (ES256)
+PASS suite_rs256_unknown (RS256)
+PASS suite_none_unknown (none)
+PASS webauthn_valid (WebAuthn-ES256)
+PASS webauthn_high_s_accepted (WebAuthn-ES256)
+PASS webauthn_user_present_only (WebAuthn-ES256)
+PASS webauthn_wrong_type (WebAuthn-ES256)
+PASS webauthn_challenge_for_other_payload (WebAuthn-ES256)
+PASS webauthn_short_authenticator_data (WebAuthn-ES256)
+PASS webauthn_tampered_authenticator_data (WebAuthn-ES256)
+PASS webauthn_padded_base64url (WebAuthn-ES256)
+PASS webauthn_on_ed25519_key (WebAuthn-ES256)
+PASS webauthn_proof_missing_fields (WebAuthn-ES256)
+PASS es384_valid (ES384)
+PASS es384_high_s (ES384)
+PASS es384_short (ES384)
+PASS es384_r_zero (ES384)
+PASS es384_other_payload (ES384)
+PASS es384_tampered (ES384)
+PASS es384_on_other_curve (ES384)
+PASS es384_on_ed25519_key (ES384)
+PASS es512_valid (ES512)
+PASS es512_high_s (ES512)
+PASS es512_short (ES512)
+PASS es512_r_zero (ES512)
+PASS es512_other_payload (ES512)
+PASS es512_tampered (ES512)
+PASS es512_on_other_curve (ES512)
+PASS es512_on_ed25519_key (ES512)
+PASS key_p384_point_off_curve (ES384)
+PASS key_p521_point_off_curve (ES512)
+PASS key_p384_compressed_point (ES384)
+PASS mldsa65_valid (ML-DSA-65)
+PASS mldsa65_valid_second_hedged_signature (ML-DSA-65)
+PASS mldsa65_other_payload (ML-DSA-65)
+PASS mldsa65_tampered (ML-DSA-65)
+PASS mldsa65_short (ML-DSA-65)
+PASS mldsa65_with_context (ML-DSA-65)
+PASS mldsa65_malformed_hint (ML-DSA-65)
+PASS mldsa65_on_ed25519_key (ML-DSA-65)
+PASS mldsa87_valid (ML-DSA-87)
+PASS mldsa87_valid_second_hedged_signature (ML-DSA-87)
+PASS mldsa87_other_payload (ML-DSA-87)
+PASS mldsa87_tampered (ML-DSA-87)
+PASS mldsa87_short (ML-DSA-87)
+PASS mldsa87_with_context (ML-DSA-87)
+PASS mldsa87_malformed_hint (ML-DSA-87)
+PASS mldsa87_on_ed25519_key (ML-DSA-87)
+PASS mldsa65_signature_as_mldsa87 (ML-DSA-87)
+PASS suite_mldsa87_on_mldsa65_key (ML-DSA-87)
+PASS suite_es256_on_mldsa65_key (ES256)
+PASS key_mldsa44_not_registered (ML-DSA-65)
+PASS key_mldsa65_truncated (ML-DSA-65)
+PASS suite_hashmldsa_unknown (HashML-DSA-65)
+--- suite verification, per family ---
+Ed25519: 8/8
+ES256: 11/11
+RS256: 1/1
+none: 1/1
+WebAuthn-ES256: 10/10
+ES384: 10/10
+ES512: 9/9
+ML-DSA-65: 10/10
+ML-DSA-87: 10/10
+HashML-DSA-65: 1/1
+suite verification: 71/71 cases matched
+-- suite: OK
+
+== chain 1.7 ==
+sha256: d627be210764e9c0c44e9ced27b79109815cd18e817a720706a317f05223c1bf
+cases: 14
+order rule: LeafFpAsc
+PASS allowed (1 presentations)
+PASS allowed_reversed_order (1 presentations)
+PASS issuer_not_recognized_uncertified_key (1 presentations)
+PASS issuer_not_recognized_expired (1 presentations)
+PASS seal_invalid_tampered_after_sealing (1 presentations)
+PASS malformed_chain_over_length_cap (1 presentations)
+PASS scope_in_scope (1 presentations)
+PASS scope_out_of_scope (1 presentations)
+PASS scope_undeclared_dimension_fails_closed (1 presentations)
+PASS scope_widening_rejected (1 presentations)
+PASS malformed_unsealed_artifact (1 presentations)
+PASS key_revoked_intermediate (1 presentations)
+PASS freshness_staple_full_coverage (1 presentations)
+PASS freshness_staple_partial_coverage_stays_unchecked (1 presentations)
+--- chain verification ---
+cases: 14/14 matched; presentations: 14/14 matched
+jcs seal-input survey: 14 seal inputs, 0 float-path numbers, 0 exponent-form numbers
+-- chain 1.7: OK
+
+== chain 1.9 ==
+sha256: 86e89b073845790635dd117f9ef3248a7a5ee28c46d9e70ecb612800baba352f
+spec: NOMOS-SPEC-007 rev. 1.9.0
+cases: 37
+order rule: LeafFpAsc
+PASS scope_aware_selection_r19 (4 presentations)
+PASS scope_aware_selection_only_intermediate (2 presentations)
+PASS scope_aware_all_fail_first_reported (4 presentations)
+PASS scope_aware_first_failure_is_the_lowest_fingerprint (4 presentations)
+PASS expired_direct_path_falls_through (4 presentations)
+PASS revoked_key_is_dead_on_every_path (4 presentations)
+PASS revoked_certificate_withdraws_one_delegation (4 presentations)
+PASS tree_resolves_in_every_order (5 presentations)
+PASS tree_statement_key_in_every_order (5 presentations)
+PASS es256_issuer_es256_seal (1 presentations)
+PASS mixed_chain (2 presentations)
+PASS es256_certificate_high_s (2 presentations)
+PASS certificate_suite_does_not_match_parent_key (2 presentations)
+PASS certificate_algorithm_webauthn_is_malformed (1 presentations)
+PASS compressed_child_key (1 presentations)
+PASS es256_seal_on_ed25519_key (1 presentations)
+PASS seal_hmac_not_chain_verifiable (1 presentations)
+PASS passkey_cannot_seal (1 presentations)
+PASS consent_key_cannot_seal (1 presentations)
+PASS passkey_suite_alone_cannot_seal (1 presentations)
+PASS passkey_cannot_be_a_parent (2 presentations)
+PASS suite_restricts_issuer_to_ed25519 (1 presentations)
+PASS suite_widening_rejected (2 presentations)
+PASS suite_webauthn_with_another_is_malformed (1 presentations)
+PASS suite_unknown_name_is_malformed (1 presentations)
+PASS malformed_scope_is_out_of_scope (1 presentations)
+PASS malformed_scope_on_one_path_falls_through (4 presentations)
+PASS approver_key_cannot_seal (1 presentations)
+PASS passkey_consent_resolves (2 presentations)
+PASS p256_key_without_suite_term_cannot_use_webauthn (1 presentations)
+PASS passkey_cannot_testify (1 presentations)
+PASS approver_on_a_claim_key (1 presentations)
+PASS approver_changed_by_a_child (2 presentations)
+PASS approver_repeated_by_a_child (2 presentations)
+PASS approver_set_is_malformed (1 presentations)
+PASS scope_aware_selection_for_a_witness (4 presentations)
+PASS es256_witness_resolves (1 presentations)
+--- chain verification ---
+cases: 37/37 matched; presentations: 78/78 matched
+jcs seal-input survey: 27 seal inputs, 0 float-path numbers, 0 exponent-form numbers
+-- chain 1.9: OK
+
+== chain 1.11 ==
+sha256: 3e6d873219604c80921d9abce9024c599fb3fbba49deb2b965c82ad79daaad1a
+spec: NOMOS-SPEC-007 rev. 1.11.0
+cases: 41
+order rule: LeafFpAsc
+PASS scope_aware_selection_r19 (4 presentations)
+PASS scope_aware_selection_only_intermediate (2 presentations)
+PASS scope_aware_all_fail_first_reported (4 presentations)
+PASS scope_aware_first_failure_is_the_lowest_fingerprint (4 presentations)
+PASS expired_direct_path_falls_through (4 presentations)
+PASS revoked_key_is_dead_on_every_path (4 presentations)
+PASS revoked_certificate_withdraws_one_delegation (4 presentations)
+PASS tree_resolves_in_every_order (5 presentations)
+PASS tree_statement_key_in_every_order (5 presentations)
+PASS es256_issuer_es256_seal (1 presentations)
+PASS mixed_chain (2 presentations)
+PASS es256_certificate_high_s (2 presentations)
+PASS certificate_suite_does_not_match_parent_key (2 presentations)
+PASS certificate_algorithm_webauthn_is_malformed (1 presentations)
+PASS compressed_child_key (1 presentations)
+PASS es256_seal_on_ed25519_key (1 presentations)
+PASS seal_hmac_not_chain_verifiable (1 presentations)
+PASS passkey_cannot_seal (1 presentations)
+PASS consent_key_cannot_seal (1 presentations)
+PASS passkey_suite_alone_cannot_seal (1 presentations)
+PASS passkey_cannot_be_a_parent (2 presentations)
+PASS suite_restricts_issuer_to_ed25519 (1 presentations)
+PASS suite_widening_rejected (2 presentations)
+PASS suite_webauthn_with_another_is_malformed (1 presentations)
+PASS suite_unknown_name_is_malformed (1 presentations)
+PASS malformed_scope_is_out_of_scope (1 presentations)
+PASS malformed_scope_on_one_path_falls_through (4 presentations)
+PASS approver_key_cannot_seal (1 presentations)
+PASS passkey_consent_resolves (2 presentations)
+PASS p256_key_without_suite_term_cannot_use_webauthn (1 presentations)
+PASS passkey_cannot_testify (1 presentations)
+PASS approver_on_a_claim_key (1 presentations)
+PASS approver_changed_by_a_child (2 presentations)
+PASS approver_repeated_by_a_child (2 presentations)
+PASS approver_set_is_malformed (1 presentations)
+PASS scope_aware_selection_for_a_witness (4 presentations)
+PASS es256_witness_resolves (1 presentations)
+PASS sealing_key_cannot_certify_a_witness (2 presentations)
+PASS sealing_key_cannot_certify_an_approver (2 presentations)
+PASS unscoped_intermediate_cannot_certify_an_approver (2 presentations)
+PASS same_payload_certificates_in_every_order (2 presentations)
+--- chain verification ---
+cases: 41/41 matched; presentations: 86/86 matched
+jcs seal-input survey: 28 seal inputs, 0 float-path numbers, 0 exponent-form numbers
+-- chain 1.11: OK
+
+== revocation vectors ==
+sha256: b621a2faea3e087e3fa453f9f9b2ca5e70223ffe911b4c8e7d34a566121e7d85
+spec: NOMOS-SPEC-007 rev. 1.10.0
+cases: 22
+PASS key_revocation_ed25519
+PASS key_revocation_es256
+PASS certificate_revocation
+PASS forged_parent_ignored
+PASS parent_certificate_missing
+PASS certificate_not_signed_by_the_parent
+PASS statement_signature_invalid
+PASS fingerprint_in_revoked_kid
+PASS both_targets_malformed
+PASS statement_from_the_future
+PASS passkey_cannot_revoke
+PASS revoked_parent_still_counts
+PASS statements_reordered
+PASS list_signer_outside_the_hierarchy
+PASS list_signature_invalid
+PASS list_signer_revoked
+PASS list_signer_certified
+PASS own_certificates_supply_the_parent
+PASS list_from_the_future
+PASS parent_certificate_expired_since
+PASS wrong_suite_statement
+PASS malformed_list
+--- revocation verification ---
+cases: 22/22 matched
+-- revocation vectors: OK
+
+== revocation mutants ==
+sha256: da77aa13bdd54976cb40733e92b6f7d86fac849363c1558ab69ed2286c2c511d
+spec: NOMOS-SPEC-007 rev. 1.10.0
+file count field: 349
+cases: 349
+PASS key_revocation_ed25519 / drop statement 0
+PASS key_revocation_ed25519 / corrupt statement 0 signature
+PASS key_revocation_ed25519 / swap statement 0 suite
+PASS key_revocation_ed25519 / drop certificate 0
+PASS key_revocation_ed25519 / corrupt certificate 0
+PASS key_revocation_ed25519 / drop certificate 1
+PASS key_revocation_ed25519 / corrupt certificate 1
+PASS key_revocation_ed25519 / corrupt list signature
+PASS key_revocation_ed25519 / reverse everything
+PASS key_revocation_ed25519 / own certificates moved into the list
+PASS key_revocation_ed25519 / list certificates moved to the relying party
+PASS key_revocation_ed25519 / pinned root IBaAAI5ZWjMnDwIg
+PASS key_revocation_ed25519 / pinned root kQVHKI4TFSa7K52q
+PASS key_revocation_ed25519 / pinned root KDXt7ecqfWdv-gB7
+PASS key_revocation_ed25519 / clock before the statements
+PASS key_revocation_ed25519 / clock after the certificates expire
+PASS key_revocation_es256 / drop statement 0
+PASS key_revocation_es256 / corrupt statement 0 signature
+PASS key_revocation_es256 / swap statement 0 suite
+PASS key_revocation_es256 / drop certificate 0
+PASS key_revocation_es256 / corrupt certificate 0
+PASS key_revocation_es256 / drop certificate 1
+PASS key_revocation_es256 / corrupt certificate 1
+PASS key_revocation_es256 / corrupt list signature
+PASS key_revocation_es256 / reverse everything
+PASS key_revocation_es256 / own certificates moved into the list
+PASS key_revocation_es256 / list certificates moved to the relying party
+PASS key_revocation_es256 / pinned root IBaAAI5ZWjMnDwIg
+PASS key_revocation_es256 / pinned root kQVHKI4TFSa7K52q
+PASS key_revocation_es256 / pinned root KDXt7ecqfWdv-gB7
+PASS key_revocation_es256 / clock before the statements
+PASS key_revocation_es256 / clock after the certificates expire
+PASS certificate_revocation / drop statement 0
+PASS certificate_revocation / corrupt statement 0 signature
+PASS certificate_revocation / swap statement 0 suite
+PASS certificate_revocation / drop certificate 0
+PASS certificate_revocation / corrupt certificate 0
+PASS certificate_revocation / drop certificate 1
+PASS certificate_revocation / corrupt certificate 1
+PASS certificate_revocation / drop certificate 2
+PASS certificate_revocation / corrupt certificate 2
+PASS certificate_revocation / corrupt list signature
+PASS certificate_revocation / reverse everything
+PASS certificate_revocation / own certificates moved into the list
+PASS certificate_revocation / list certificates moved to the relying party
+PASS certificate_revocation / pinned root IBaAAI5ZWjMnDwIg
+PASS certificate_revocation / pinned root kQVHKI4TFSa7K52q
+PASS certificate_revocation / pinned root KDXt7ecqfWdv-gB7
+PASS certificate_revocation / clock before the statements
+PASS certificate_revocation / clock after the certificates expire
+PASS forged_parent_ignored / drop statement 0
+PASS forged_parent_ignored / corrupt statement 0 signature
+PASS forged_parent_ignored / swap statement 0 suite
+PASS forged_parent_ignored / drop certificate 0
+PASS forged_parent_ignored / corrupt certificate 0
+PASS forged_parent_ignored / drop certificate 1
+PASS forged_parent_ignored / corrupt certificate 1
+PASS forged_parent_ignored / drop certificate 2
+PASS forged_parent_ignored / corrupt certificate 2
+PASS forged_parent_ignored / corrupt list signature
+PASS forged_parent_ignored / reverse everything
+PASS forged_parent_ignored / own certificates moved into the list
+PASS forged_parent_ignored / list certificates moved to the relying party
+PASS forged_parent_ignored / pinned root IBaAAI5ZWjMnDwIg
+PASS forged_parent_ignored / pinned root kQVHKI4TFSa7K52q
+PASS forged_parent_ignored / pinned root KDXt7ecqfWdv-gB7
+PASS forged_parent_ignored / clock before the statements
+PASS forged_parent_ignored / clock after the certificates expire
+PASS parent_certificate_missing / drop statement 0
+PASS parent_certificate_missing / corrupt statement 0 signature
+PASS parent_certificate_missing / swap statement 0 suite
+PASS parent_certificate_missing / drop certificate 0
+PASS parent_certificate_missing / corrupt certificate 0
+PASS parent_certificate_missing / corrupt list signature
+PASS parent_certificate_missing / reverse everything
+PASS parent_certificate_missing / own certificates moved into the list
+PASS parent_certificate_missing / list certificates moved to the relying party
+PASS parent_certificate_missing / pinned root IBaAAI5ZWjMnDwIg
+PASS parent_certificate_missing / pinned root kQVHKI4TFSa7K52q
+PASS parent_certificate_missing / pinned root KDXt7ecqfWdv-gB7
+PASS parent_certificate_missing / clock before the statements
+PASS parent_certificate_missing / clock after the certificates expire
+PASS certificate_not_signed_by_the_parent / drop statement 0
+PASS certificate_not_signed_by_the_parent / corrupt statement 0 signature
+PASS certificate_not_signed_by_the_parent / swap statement 0 suite
+PASS certificate_not_signed_by_the_parent / drop certificate 0
+PASS certificate_not_signed_by_the_parent / corrupt certificate 0
+PASS certificate_not_signed_by_the_parent / drop certificate 1
+PASS certificate_not_signed_by_the_parent / corrupt certificate 1
+PASS certificate_not_signed_by_the_parent / corrupt list signature
+PASS certificate_not_signed_by_the_parent / reverse everything
+PASS certificate_not_signed_by_the_parent / own certificates moved into the list
+PASS certificate_not_signed_by_the_parent / list certificates moved to the relying party
+PASS certificate_not_signed_by_the_parent / pinned root IBaAAI5ZWjMnDwIg
+PASS certificate_not_signed_by_the_parent / pinned root kQVHKI4TFSa7K52q
+PASS certificate_not_signed_by_the_parent / pinned root KDXt7ecqfWdv-gB7
+PASS certificate_not_signed_by_the_parent / clock before the statements
+PASS certificate_not_signed_by_the_parent / clock after the certificates expire
+PASS statement_signature_invalid / drop statement 0
+PASS statement_signature_invalid / corrupt statement 0 signature
+PASS statement_signature_invalid / swap statement 0 suite
+PASS statement_signature_invalid / drop certificate 0
+PASS statement_signature_invalid / corrupt certificate 0
+PASS statement_signature_invalid / drop certificate 1
+PASS statement_signature_invalid / corrupt certificate 1
+PASS statement_signature_invalid / corrupt list signature
+PASS statement_signature_invalid / reverse everything
+PASS statement_signature_invalid / own certificates moved into the list
+PASS statement_signature_invalid / list certificates moved to the relying party
+PASS statement_signature_invalid / pinned root IBaAAI5ZWjMnDwIg
+PASS statement_signature_invalid / pinned root kQVHKI4TFSa7K52q
+PASS statement_signature_invalid / pinned root KDXt7ecqfWdv-gB7
+PASS statement_signature_invalid / clock before the statements
+PASS statement_signature_invalid / clock after the certificates expire
+PASS fingerprint_in_revoked_kid / drop statement 0
+PASS fingerprint_in_revoked_kid / corrupt statement 0 signature
+PASS fingerprint_in_revoked_kid / swap statement 0 suite
+PASS fingerprint_in_revoked_kid / drop certificate 0
+PASS fingerprint_in_revoked_kid / corrupt certificate 0
+PASS fingerprint_in_revoked_kid / drop certificate 1
+PASS fingerprint_in_revoked_kid / corrupt certificate 1
+PASS fingerprint_in_revoked_kid / corrupt list signature
+PASS fingerprint_in_revoked_kid / reverse everything
+PASS fingerprint_in_revoked_kid / own certificates moved into the list
+PASS fingerprint_in_revoked_kid / list certificates moved to the relying party
+PASS fingerprint_in_revoked_kid / pinned root IBaAAI5ZWjMnDwIg
+PASS fingerprint_in_revoked_kid / pinned root kQVHKI4TFSa7K52q
+PASS fingerprint_in_revoked_kid / pinned root KDXt7ecqfWdv-gB7
+PASS fingerprint_in_revoked_kid / clock before the statements
+PASS fingerprint_in_revoked_kid / clock after the certificates expire
+PASS both_targets_malformed / drop statement 0
+PASS both_targets_malformed / corrupt statement 0 signature
+PASS both_targets_malformed / swap statement 0 suite
+PASS both_targets_malformed / drop certificate 0
+PASS both_targets_malformed / corrupt certificate 0
+PASS both_targets_malformed / drop certificate 1
+PASS both_targets_malformed / corrupt certificate 1
+PASS both_targets_malformed / corrupt list signature
+PASS both_targets_malformed / reverse everything
+PASS both_targets_malformed / own certificates moved into the list
+PASS both_targets_malformed / list certificates moved to the relying party
+PASS both_targets_malformed / pinned root IBaAAI5ZWjMnDwIg
+PASS both_targets_malformed / pinned root kQVHKI4TFSa7K52q
+PASS both_targets_malformed / pinned root KDXt7ecqfWdv-gB7
+PASS both_targets_malformed / clock before the statements
+PASS both_targets_malformed / clock after the certificates expire
+PASS statement_from_the_future / drop statement 0
+PASS statement_from_the_future / corrupt statement 0 signature
+PASS statement_from_the_future / swap statement 0 suite
+PASS statement_from_the_future / drop certificate 0
+PASS statement_from_the_future / corrupt certificate 0
+PASS statement_from_the_future / drop certificate 1
+PASS statement_from_the_future / corrupt certificate 1
+PASS statement_from_the_future / corrupt list signature
+PASS statement_from_the_future / reverse everything
+PASS statement_from_the_future / own certificates moved into the list
+PASS statement_from_the_future / list certificates moved to the relying party
+PASS statement_from_the_future / pinned root IBaAAI5ZWjMnDwIg
+PASS statement_from_the_future / pinned root kQVHKI4TFSa7K52q
+PASS statement_from_the_future / pinned root KDXt7ecqfWdv-gB7
+PASS statement_from_the_future / clock before the statements
+PASS statement_from_the_future / clock after the certificates expire
+PASS passkey_cannot_revoke / drop statement 0
+PASS passkey_cannot_revoke / corrupt statement 0 signature
+PASS passkey_cannot_revoke / swap statement 0 suite
+PASS passkey_cannot_revoke / drop certificate 0
+PASS passkey_cannot_revoke / corrupt certificate 0
+PASS passkey_cannot_revoke / drop certificate 1
+PASS passkey_cannot_revoke / corrupt certificate 1
+PASS passkey_cannot_revoke / corrupt list signature
+PASS passkey_cannot_revoke / reverse everything
+PASS passkey_cannot_revoke / own certificates moved into the list
+PASS passkey_cannot_revoke / list certificates moved to the relying party
+PASS passkey_cannot_revoke / pinned root IBaAAI5ZWjMnDwIg
+PASS passkey_cannot_revoke / pinned root kQVHKI4TFSa7K52q
+PASS passkey_cannot_revoke / pinned root KDXt7ecqfWdv-gB7
+PASS passkey_cannot_revoke / clock before the statements
+PASS passkey_cannot_revoke / clock after the certificates expire
+PASS revoked_parent_still_counts / drop statement 0
+PASS revoked_parent_still_counts / corrupt statement 0 signature
+PASS revoked_parent_still_counts / swap statement 0 suite
+PASS revoked_parent_still_counts / drop statement 1
+PASS revoked_parent_still_counts / corrupt statement 1 signature
+PASS revoked_parent_still_counts / swap statement 1 suite
+PASS revoked_parent_still_counts / drop certificate 0
+PASS revoked_parent_still_counts / corrupt certificate 0
+PASS revoked_parent_still_counts / drop certificate 1
+PASS revoked_parent_still_counts / corrupt certificate 1
+PASS revoked_parent_still_counts / drop certificate 2
+PASS revoked_parent_still_counts / corrupt certificate 2
+PASS revoked_parent_still_counts / corrupt list signature
+PASS revoked_parent_still_counts / reverse everything
+PASS revoked_parent_still_counts / own certificates moved into the list
+PASS revoked_parent_still_counts / list certificates moved to the relying party
+PASS revoked_parent_still_counts / pinned root IBaAAI5ZWjMnDwIg
+PASS revoked_parent_still_counts / pinned root kQVHKI4TFSa7K52q
+PASS revoked_parent_still_counts / pinned root KDXt7ecqfWdv-gB7
+PASS revoked_parent_still_counts / clock before the statements
+PASS revoked_parent_still_counts / clock after the certificates expire
+PASS statements_reordered / drop statement 0
+PASS statements_reordered / corrupt statement 0 signature
+PASS statements_reordered / swap statement 0 suite
+PASS statements_reordered / drop statement 1
+PASS statements_reordered / corrupt statement 1 signature
+PASS statements_reordered / swap statement 1 suite
+PASS statements_reordered / drop certificate 0
+PASS statements_reordered / corrupt certificate 0
+PASS statements_reordered / drop certificate 1
+PASS statements_reordered / corrupt certificate 1
+PASS statements_reordered / drop certificate 2
+PASS statements_reordered / corrupt certificate 2
+PASS statements_reordered / corrupt list signature
+PASS statements_reordered / reverse everything
+PASS statements_reordered / own certificates moved into the list
+PASS statements_reordered / list certificates moved to the relying party
+PASS statements_reordered / pinned root IBaAAI5ZWjMnDwIg
+PASS statements_reordered / pinned root kQVHKI4TFSa7K52q
+PASS statements_reordered / pinned root KDXt7ecqfWdv-gB7
+PASS statements_reordered / clock before the statements
+PASS statements_reordered / clock after the certificates expire
+PASS list_signer_outside_the_hierarchy / drop statement 0
+PASS list_signer_outside_the_hierarchy / corrupt statement 0 signature
+PASS list_signer_outside_the_hierarchy / swap statement 0 suite
+PASS list_signer_outside_the_hierarchy / drop certificate 0
+PASS list_signer_outside_the_hierarchy / corrupt certificate 0
+PASS list_signer_outside_the_hierarchy / drop certificate 1
+PASS list_signer_outside_the_hierarchy / corrupt certificate 1
+PASS list_signer_outside_the_hierarchy / corrupt list signature
+PASS list_signer_outside_the_hierarchy / reverse everything
+PASS list_signer_outside_the_hierarchy / own certificates moved into the list
+PASS list_signer_outside_the_hierarchy / list certificates moved to the relying party
+PASS list_signer_outside_the_hierarchy / pinned root IBaAAI5ZWjMnDwIg
+PASS list_signer_outside_the_hierarchy / pinned root kQVHKI4TFSa7K52q
+PASS list_signer_outside_the_hierarchy / pinned root KDXt7ecqfWdv-gB7
+PASS list_signer_outside_the_hierarchy / clock before the statements
+PASS list_signer_outside_the_hierarchy / clock after the certificates expire
+PASS list_signature_invalid / drop statement 0
+PASS list_signature_invalid / corrupt statement 0 signature
+PASS list_signature_invalid / swap statement 0 suite
+PASS list_signature_invalid / drop certificate 0
+PASS list_signature_invalid / corrupt certificate 0
+PASS list_signature_invalid / drop certificate 1
+PASS list_signature_invalid / corrupt certificate 1
+PASS list_signature_invalid / corrupt list signature
+PASS list_signature_invalid / reverse everything
+PASS list_signature_invalid / own certificates moved into the list
+PASS list_signature_invalid / list certificates moved to the relying party
+PASS list_signature_invalid / pinned root IBaAAI5ZWjMnDwIg
+PASS list_signature_invalid / pinned root kQVHKI4TFSa7K52q
+PASS list_signature_invalid / pinned root KDXt7ecqfWdv-gB7
+PASS list_signature_invalid / clock before the statements
+PASS list_signature_invalid / clock after the certificates expire
+PASS list_signer_revoked / drop statement 0
+PASS list_signer_revoked / corrupt statement 0 signature
+PASS list_signer_revoked / swap statement 0 suite
+PASS list_signer_revoked / drop certificate 0
+PASS list_signer_revoked / corrupt certificate 0
+PASS list_signer_revoked / corrupt list signature
+PASS list_signer_revoked / reverse everything
+PASS list_signer_revoked / own certificates moved into the list
+PASS list_signer_revoked / list certificates moved to the relying party
+PASS list_signer_revoked / pinned root IBaAAI5ZWjMnDwIg
+PASS list_signer_revoked / pinned root kQVHKI4TFSa7K52q
+PASS list_signer_revoked / pinned root KDXt7ecqfWdv-gB7
+PASS list_signer_revoked / clock before the statements
+PASS list_signer_revoked / clock after the certificates expire
+PASS list_signer_certified / drop statement 0
+PASS list_signer_certified / corrupt statement 0 signature
+PASS list_signer_certified / swap statement 0 suite
+PASS list_signer_certified / drop certificate 0
+PASS list_signer_certified / corrupt certificate 0
+PASS list_signer_certified / drop certificate 1
+PASS list_signer_certified / corrupt certificate 1
+PASS list_signer_certified / drop certificate 2
+PASS list_signer_certified / corrupt certificate 2
+PASS list_signer_certified / corrupt list signature
+PASS list_signer_certified / reverse everything
+PASS list_signer_certified / own certificates moved into the list
+PASS list_signer_certified / list certificates moved to the relying party
+PASS list_signer_certified / pinned root IBaAAI5ZWjMnDwIg
+PASS list_signer_certified / pinned root kQVHKI4TFSa7K52q
+PASS list_signer_certified / pinned root KDXt7ecqfWdv-gB7
+PASS list_signer_certified / clock before the statements
+PASS list_signer_certified / clock after the certificates expire
+PASS own_certificates_supply_the_parent / drop statement 0
+PASS own_certificates_supply_the_parent / corrupt statement 0 signature
+PASS own_certificates_supply_the_parent / swap statement 0 suite
+PASS own_certificates_supply_the_parent / corrupt list signature
+PASS own_certificates_supply_the_parent / reverse everything
+PASS own_certificates_supply_the_parent / own certificates moved into the list
+PASS own_certificates_supply_the_parent / list certificates moved to the relying party
+PASS own_certificates_supply_the_parent / pinned root IBaAAI5ZWjMnDwIg
+PASS own_certificates_supply_the_parent / pinned root kQVHKI4TFSa7K52q
+PASS own_certificates_supply_the_parent / pinned root KDXt7ecqfWdv-gB7
+PASS own_certificates_supply_the_parent / clock before the statements
+PASS own_certificates_supply_the_parent / clock after the certificates expire
+PASS list_from_the_future / drop statement 0
+PASS list_from_the_future / corrupt statement 0 signature
+PASS list_from_the_future / swap statement 0 suite
+PASS list_from_the_future / drop certificate 0
+PASS list_from_the_future / corrupt certificate 0
+PASS list_from_the_future / drop certificate 1
+PASS list_from_the_future / corrupt certificate 1
+PASS list_from_the_future / corrupt list signature
+PASS list_from_the_future / reverse everything
+PASS list_from_the_future / own certificates moved into the list
+PASS list_from_the_future / list certificates moved to the relying party
+PASS list_from_the_future / pinned root IBaAAI5ZWjMnDwIg
+PASS list_from_the_future / pinned root kQVHKI4TFSa7K52q
+PASS list_from_the_future / pinned root KDXt7ecqfWdv-gB7
+PASS list_from_the_future / clock before the statements
+PASS list_from_the_future / clock after the certificates expire
+PASS parent_certificate_expired_since / drop statement 0
+PASS parent_certificate_expired_since / corrupt statement 0 signature
+PASS parent_certificate_expired_since / swap statement 0 suite
+PASS parent_certificate_expired_since / drop statement 1
+PASS parent_certificate_expired_since / corrupt statement 1 signature
+PASS parent_certificate_expired_since / swap statement 1 suite
+PASS parent_certificate_expired_since / drop certificate 0
+PASS parent_certificate_expired_since / corrupt certificate 0
+PASS parent_certificate_expired_since / drop certificate 1
+PASS parent_certificate_expired_since / corrupt certificate 1
+PASS parent_certificate_expired_since / drop certificate 2
+PASS parent_certificate_expired_since / corrupt certificate 2
+PASS parent_certificate_expired_since / corrupt list signature
+PASS parent_certificate_expired_since / reverse everything
+PASS parent_certificate_expired_since / own certificates moved into the list
+PASS parent_certificate_expired_since / list certificates moved to the relying party
+PASS parent_certificate_expired_since / pinned root IBaAAI5ZWjMnDwIg
+PASS parent_certificate_expired_since / pinned root kQVHKI4TFSa7K52q
+PASS parent_certificate_expired_since / pinned root KDXt7ecqfWdv-gB7
+PASS parent_certificate_expired_since / clock before the statements
+PASS parent_certificate_expired_since / clock after the certificates expire
+PASS wrong_suite_statement / drop statement 0
+PASS wrong_suite_statement / corrupt statement 0 signature
+PASS wrong_suite_statement / swap statement 0 suite
+PASS wrong_suite_statement / drop certificate 0
+PASS wrong_suite_statement / corrupt certificate 0
+PASS wrong_suite_statement / drop certificate 1
+PASS wrong_suite_statement / corrupt certificate 1
+PASS wrong_suite_statement / corrupt list signature
+PASS wrong_suite_statement / reverse everything
+PASS wrong_suite_statement / own certificates moved into the list
+PASS wrong_suite_statement / list certificates moved to the relying party
+PASS wrong_suite_statement / pinned root IBaAAI5ZWjMnDwIg
+PASS wrong_suite_statement / pinned root kQVHKI4TFSa7K52q
+PASS wrong_suite_statement / pinned root KDXt7ecqfWdv-gB7
+PASS wrong_suite_statement / clock before the statements
+PASS wrong_suite_statement / clock after the certificates expire
+--- revocation verification ---
+cases: 349/349 matched
+-- revocation mutants: OK
+
+== act vectors ==
+sha256: 42af87db2c1af04aba69c45c9699422fa6461b86ff63cab525e9433361fb96cf
+cases: 46
+act vectors: 46/46 passed
+constructed non-finite: 2/2 passed
+-- act vectors: OK
+
+== act mutants ==
+sha256: a010ea8c3e029f8c0c4515851aad520af8624e6ebe1801461def9055e933e0c1
+sha256: 42af87db2c1af04aba69c45c9699422fa6461b86ff63cab525e9433361fb96cf
+mutants: 1804
+kind bad_authority: 46 passed, 0 failed, 0 underived
+kind change_param_amount: 46 passed, 0 failed, 0 underived
+kind change_param_has_cosigner: 46 passed, 0 failed, 0 underived
+kind change_param_loan_purpose: 46 passed, 0 failed, 0 underived
+kind change_param_terms: 1 passed, 0 failed, 0 underived
+kind drop_cert_0: 46 passed, 0 failed, 0 underived
+kind drop_cert_1: 46 passed, 0 failed, 0 underived
+kind drop_cert_2: 46 passed, 0 failed, 0 underived
+kind drop_cert_3: 46 passed, 0 failed, 0 underived
+kind drop_cert_4: 46 passed, 0 failed, 0 underived
+kind drop_cert_5: 10 passed, 0 failed, 0 underived
+kind drop_cert_6: 1 passed, 0 failed, 0 underived
+kind drop_consent_0: 15 passed, 0 failed, 0 underived
+kind drop_consent_1: 13 passed, 0 failed, 0 underived
+kind drop_param_amount: 46 passed, 0 failed, 0 underived
+kind drop_param_has_cosigner: 46 passed, 0 failed, 0 underived
+kind drop_param_loan_purpose: 46 passed, 0 failed, 0 underived
+kind drop_param_terms: 1 passed, 0 failed, 0 underived
+kind drop_testimony_0: 46 passed, 0 failed, 0 underived
+kind drop_testimony_1: 46 passed, 0 failed, 0 underived
+kind drop_testimony_2: 46 passed, 0 failed, 0 underived
+kind drop_testimony_3: 43 passed, 0 failed, 0 underived
+kind drop_testimony_4: 1 passed, 0 failed, 0 underived
+kind dup_consent_0: 15 passed, 0 failed, 0 underived
+kind dup_consent_1: 13 passed, 0 failed, 0 underived
+kind identity: 46 passed, 0 failed, 0 underived
+kind policy_record: 46 passed, 0 failed, 0 underived
+kind policy_statement: 46 passed, 0 failed, 0 underived
+kind presenter_claims_fact: 46 passed, 0 failed, 0 underived
+kind readdress: 46 passed, 0 failed, 0 underived
+kind relabel_seal: 46 passed, 0 failed, 0 underived
+kind relabel_testimony_0: 46 passed, 0 failed, 0 underived
+kind relabel_testimony_1: 46 passed, 0 failed, 0 underived
+kind relabel_testimony_2: 46 passed, 0 failed, 0 underived
+kind relabel_testimony_3: 43 passed, 0 failed, 0 underived
+kind relabel_testimony_4: 1 passed, 0 failed, 0 underived
+kind reverse_pool: 46 passed, 0 failed, 0 underived
+kind role_consent_0: 15 passed, 0 failed, 0 underived
+kind role_consent_1: 13 passed, 0 failed, 0 underived
+kind tamper_rules: 46 passed, 0 failed, 0 underived
+kind tamper_testimony_0: 46 passed, 0 failed, 0 underived
+kind tamper_testimony_1: 46 passed, 0 failed, 0 underived
+kind tamper_testimony_2: 46 passed, 0 failed, 0 underived
+kind tamper_testimony_3: 43 passed, 0 failed, 0 underived
+kind tamper_testimony_4: 1 passed, 0 failed, 0 underived
+kind widen_cert_0: 46 passed, 0 failed, 0 underived
+kind widen_cert_1: 46 passed, 0 failed, 0 underived
+kind widen_cert_2: 46 passed, 0 failed, 0 underived
+kind widen_cert_3: 46 passed, 0 failed, 0 underived
+kind widen_cert_4: 46 passed, 0 failed, 0 underived
+kind widen_cert_5: 10 passed, 0 failed, 0 underived
+kind widen_cert_6: 1 passed, 0 failed, 0 underived
+act mutants: 1804 passed, 0 failed, 0 underived, 1804 total
+-- act mutants: OK
+
+RUN RESULT: all steps green
+run-all exit: 0
